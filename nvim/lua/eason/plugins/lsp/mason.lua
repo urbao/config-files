@@ -11,13 +11,13 @@ return {
     -- import mason-lspconfig
     local mason_lspconfig = require("mason-lspconfig")
 
-
     -- enable mason and configure icons
     mason.setup({
       ui = {
         icons = {
           package_installed = "✓",
-          package_pending = "➜", package_uninstalled = "✗",
+          package_pending = "➜",
+          package_uninstalled = "✗",
         },
       },
     })
@@ -25,11 +25,17 @@ return {
     mason_lspconfig.setup({
       -- list of servers for mason to install
       ensure_installed = {
-        "pyright",
-        "bashls",
+        "neocmake",
         "clangd",
+        "html",
+        "cssls",
+        "lua_ls",
+        "pyright",
+        "svelte",
+        "graphql",
+        "emmet_ls",
+        "bashls",
       },
     })
-
   end,
 }

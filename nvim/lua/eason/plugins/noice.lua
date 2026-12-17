@@ -16,6 +16,7 @@ return {
             opts = {
                 stages = "slide",
                 max_width = 50,
+                timeout = 5000,
                 background_colour = "#000000",
             },
         },

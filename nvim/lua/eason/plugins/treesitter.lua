@@ -45,7 +45,7 @@ return {
     end
 
     configs.setup({
-      ensure_installed = { "c", "lua", "vim", "vimdoc", "query", "python", "bash", "html", "markdown", "markdown_inline" },
+      ensure_installed = { "c", "cmake", "lua", "vim", "vimdoc", "query", "python", "bash", "html", "markdown", "markdown_inline" },
       sync_install = false,
       highlight = {
         enable = true, -- 這會解決 render-markdown 的報錯

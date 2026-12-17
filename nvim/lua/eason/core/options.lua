@@ -12,6 +12,7 @@ opt.expandtab = true -- expand tab to spaces
 opt.autoindent = true -- copy indent from current line when starting new one
 
 opt.wrap = false
+opt.colorcolumn = "80" -- show width hint line for code files
 
 -- search settings
 opt.ignorecase = true -- ignore case when searching

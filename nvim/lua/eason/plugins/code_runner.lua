@@ -27,15 +27,28 @@ return {
       -- 這裡是你原本的語言執行設定
       filetype = {
         python = "python -u $dir/$fileName",
+        c = function()
+          -- Resolve the directory of the current C buffer
+          local dir = vim.fn.expand("%:p:h")
+          local cmake_file = dir .. "/CMakeLists.txt"
+
+          if vim.fn.filereadable(cmake_file) == 1 then
+            -- Use CMake with MinGW Makefiles when CMakeLists.txt is present
+            return 'cd /d "$dir" && (if not exist build mkdir build) && cd build && cmake -G "MinGW Makefiles" .. && cmake --build . && main.exe'
+          else
+            -- Compile and run single-file C scripts directly with gcc
+            return 'cd /d "$dir" && gcc "$fileName" -Wall -Wextra -o "$fileNameWithoutExt.exe" && "$fileNameWithoutExt.exe"'
+          end
+        end,
         cpp = "cd $dir && g++ $fileName -o $fileNameWithoutExt && $dir/$fileNameWithoutExt",
-        javascript = "node $dir/$fileName",
-        typescript = "deno run $dir/$fileName",
-        rust = "cd $dir && rustc $fileName && $dir/$fileNameWithoutExt",
+        -- javascript = "node $dir/$fileName",
+        -- typescript = "deno run $dir/$fileName",
+        -- rust = "cd $dir && rustc $fileName && $dir/$fileNameWithoutExt",
       },
     })
   end,
   keys = {
-    { "<leader>r", ":RunCode<CR>", desc = "Run Code (Float)" },
+    { "<leader>r", ":RunFile<CR>", desc = "Run Code (Float)" },
     { "<leader>rf", ":RunFile<CR>", desc = "Run File" },
   },
 }
